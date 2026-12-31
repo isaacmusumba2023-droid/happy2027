@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Genset & Heavy Equipment Team</title>
+  <style>
+    :root {
+      --bg-0: #090c10;
+      --bg-1: #11161f;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --steel: #94a3b8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent-glow: rgba(245, 158, 11, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.14), transparent 55%),
+        linear-gradient(160deg, var(--bg-0) 0%, var(--bg-1) 55%, #07090d 100%);
+    }
+
+    /* Subtle industrial blueprint grid */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 88%);
+      pointer-events: none;
+    }
+
+    /* Ambient hazard stripe accent bar */
+    .hazard-top, .hazard-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--amber),
+        var(--amber) 16px,
+        #11161f 16px,
+        #11161f 32px
+      );
+      opacity: 0.85;
+      z-index: 5;
+    }
+    .hazard-top { top: 0; }
+    .hazard-bottom { bottom: 0; }
+
+    canvas#fx {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Rotating decorative gears */
+    .gear {
+      position: absolute;
+      border-radius: 50%;
+      border: 6px dashed rgba(245, 158, 11, 0.14);
+      pointer-events: none;
+      z-index: 1;
+      animation: spin var(--dur, 36s) linear infinite;
+    }
+    .gear.g1 { width: 520px; height: 520px; top: -160px; right: -140px; --dur: 48s; }
+    .gear.g2 { width: 380px; height: 380px; bottom: -140px; left: -120px; --dur: 34s; animation-direction: reverse; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      width: min(1080px, 88vw);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .scene {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber-bright);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 40px var(--accent-glow);
+    }
+
+    .year {
+      background: linear-gradient(90deg, var(--amber-bright), #fff3c4, var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(1.35rem, 2.8vw, 2.3rem);
+      line-height: 1.35;
+      color: var(--muted);
+      max-width: 28ch;
+      font-weight: 500;
+    }
+
+    .quote {
+      font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+      line-height: 1.3;
+      max-width: 26ch;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .highlight {
+      color: var(--amber-bright);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+      width: 100%;
+      margin-top: 0.6rem;
+    }
+
+    .pillar {
+      background: rgba(17, 22, 31, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-top: 3px solid var(--amber);
+      border-radius: 14px;
+      padding: 1.2rem;
+      text-align: left;
+    }
+
+    .pillar strong {
+      display: block;
+      color: var(--amber-bright);
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar span {
+      color: var(--muted);
+      font-size: clamp(0.92rem, 1.3vw, 1.1rem);
+      line-height: 1.35;
+    }
+
+    /* Timeline progress bar */
+    .progress-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 10;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--amber-bright));
+      transition: width 0.12s linear;
+    }
+
+    /* Minimal playback controls (auto-hide) */
+    .controls {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      display: flex;
+      gap: 8px;
+      z-index: 20;
+      opacity: 0.2;
+      transition: opacity 0.25s ease;
+    }
+    .stage:hover .controls, .controls:focus-within { opacity: 1; }
+
+    button {
+      background: rgba(17, 22, 31, 0.9);
+      color: var(--text);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 8px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(245, 158, 11, 0.22); }
+
+    @media (max-width: 720px) {
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="grid-bg"></div>
+    <div class="gear g1"></div>
+    <div class="gear g2"></div>
+    <div class="hazard-top"></div>
+    <canvas id="fx"></canvas>
+
+    <main class="content">
+      <!-- Scene 1: Opening -->
+      <section class="scene active" data-duration="6500">
+        <div class="badge">Power • Reliability • Safety</div>
+        <h1>Happy New Year <span class="year">2027</span> 🎉</h1>
+        <p class="lead">To our incredible <span class="highlight">Genset &amp; Heavy Equipment</span> team</p>
+      </section>
+
+      <!-- Scene 2: Gratitude -->
+      <section class="scene" data-duration="7500">
+        <div class="badge">2026 Appreciation</div>
+        <p class="quote">Thank you for your <span class="highlight">hard work, dedication, and teamwork</span> throughout 2026.</p>
+      </section>
+
+      <!-- Scene 3: Core Mission -->
+      <section class="scene" data-duration="8500">
+        <div class="badge">True Professionals</div>
+        <p class="quote">Keeping our power reliable and our heavy machinery moving safely is no easy task — and you handled every challenge like <span class="highlight">true pros</span>.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <strong>Reliable Power</strong>
+            <span>Zero-compromise genset uptime across every shift.</span>
+          </div>
+          <div class="pillar">
+            <strong>Safe Operations</strong>
+            <span>Disciplined handling of heavy equipment on site.</span>
+          </div>
+          <div class="pillar">
+            <strong>Collective Strength</strong>
+            <span>Your teamwork is what keeps us running strong.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 4: Closing -->
+      <section class="scene" data-duration="9000">
+        <div class="badge">2027 &amp; Beyond</div>
+        <p class="quote">Wishing you and your families a <span class="highlight">safe, healthy, and prosperous 2027</span>.</p>
+        <p class="lead">Let’s keep powering forward together! 💪</p>
+      </section>
+    </main>
+
+    <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+    <div class="controls">
+      <button id="prevBtn" type="button">Prev</button>
+      <button id="toggleBtn" type="button">Pause</button>
+      <button id="nextBtn" type="button">Next</button>
+      <button id="fsBtn" type="button">Fullscreen</button>
+    </div>
+    <div class="hazard-bottom"></div>
+  </div>
+
+  <script>
+    const scenes = [...document.querySelectorAll('.scene')];
+    const bar = document.getElementById('bar');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fsBtn = document.getElementById('fsBtn');
+
+    let idx = 0;
+    let paused = false;
+    let elapsed = 0;
+    let lastTs = performance.now();
+
+    function showScene(nextIdx) {
+      idx = (nextIdx + scenes.length) % scenes.length;
+      scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
+      elapsed = 0;
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 36);
+    }
+
+    // Spark / celebration particle canvas
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function spawnBurst(x, y, count = 28) {
+      const palette = ['#fbbf24', '#f59e0b', '#fef08a', '#38bdf8', '#f8fafc'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 2 + Math.random() * 6.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 2.5 + Math.random() * 4,
+          color: palette[i % palette.length],
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.012
+        });
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(now - lastTs, 100);
+      lastTs = now;
+
+      const dur = Number(scenes[idx].dataset.duration || 7000);
+      if (!paused) {
+        elapsed += dt;
+        if (elapsed >= dur) {
+          showScene(idx + 1);
+        }
+      }
+      bar.style.width = `${Math.min((elapsed / dur) * 100, 100)}%`;
+
+      // Update sparks
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.09;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(tick);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      paused = !paused;
+      toggleBtn.textContent = paused ? 'Play' : 'Pause';
+    });
+    prevBtn.addEventListener('click', () => showScene(idx - 1));
+    nextBtn.addEventListener('click', () => showScene(idx + 1));
+    fsBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); toggleBtn.click(); }
+      if (e.code === 'ArrowRight') nextBtn.click();
+      if (e.code === 'ArrowLeft') prevBtn.click();
+      if (e.key.toLowerCase() === 'f') fsBtn.click();
+    });
+
+    spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.32, 48);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
