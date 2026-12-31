@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, send_from_directory
 
 app = Flask(__name__)
 
@@ -18,6 +18,10 @@ def stores():
 @app.route('/admin.html')
 def admin():
     return render_template('admin.html')
+
+@app.route('/NEW_YEAR2027/<path:filename>')
+def new_year_media(filename):
+    return send_from_directory('NEW_YEAR2027', filename)
 
 if __name__ == '__main__':
     app.run(debug=True)
